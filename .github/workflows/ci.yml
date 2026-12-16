@@ -51,7 +51,7 @@ jobs:
             --output "$RUNNER_TEMP/gitleaks.tar.gz"
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" detect --source . --no-git \
-            --report-format json --report-path gitleaks-report.json \
+            --report-format sarif --report-path results.sarif \
             --redact --exit-code 0
 
       # ---------- Dependency/Vuln scan (report only; policy decides) ----------
