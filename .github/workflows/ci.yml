@@ -45,26 +45,14 @@ jobs:
 
       # ---------- Secrets scan (report only; policy decides) ----------
       - name: Gitleaks (report)
-        uses: gitleaks/gitleaks-action@v2
-        continue-on-error: true
-        with:
-          args: >
-            detect
-            --source .
-            --report-format json
-            --report-path ./gitleaks-report.json
-            --no-git
-
-
-      - name: Debug gitleaks report
-        if: always()
         run: |
-          echo "PWD=$(pwd)"
-          ls -la
-          echo "---- gitleaks-report.json exists? ----"
-          ls -la gitleaks-report.json || true
-          echo "---- first 60 lines ----"
-          sed -n '1,60p' gitleaks-report.json || true
+          curl --fail --silent --show-error --location \
+            https://github.com/zricethezav/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz \
+            --output "$RUNNER_TEMP/gitleaks.tar.gz"
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" detect --source . --no-git \
+            --report-format json --report-path gitleaks-report.json \
+            --redact --exit-code 0
 
       # ---------- Dependency/Vuln scan (report only; policy decides) ----------
       - name: Trivy (report)
