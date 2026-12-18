@@ -11,7 +11,9 @@ On every push / pull request:
 - ✅ Scans for leaked secrets (Gitleaks)
 - ✅ Scans dependencies/filesystem for HIGH/CRITICAL vulnerabilities (Trivy)
 - ✅ Runs SAST static analysis (Semgrep)
-- 🚫 Automatically blocks the pipeline if any security gate finds issues
+- 🚫 Blocks the pipeline when tests fail or the secrets policy detects leaked credentials
+
+Trivy and Semgrep currently generate reports only; their findings are not yet enforced by `tools/policy_check.py`. Gitleaks writes `results.sarif`, which the policy gate reads to evaluate the secrets rule.
 
 
 ## Tech
