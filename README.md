@@ -16,6 +16,14 @@ On every push / pull request:
 Trivy and Semgrep currently generate reports only; their findings are not yet enforced by `tools/policy_check.py`. Gitleaks writes `results.sarif`, which the policy gate reads to evaluate the secrets rule.
 
 
+## Security improvement roadmap
+
+- [ ] Enforce HIGH/CRITICAL Trivy findings in the policy gate.
+- [ ] Enforce Semgrep findings and fail on scanner execution errors.
+- [ ] Reject missing or malformed security reports instead of assuming zero findings.
+- [ ] Add policy tests covering clean reports, findings, and missing reports.
+- [ ] Require passing CI checks before merging into `main`.
+
 ## Tech
 - GitHub Actions
 - FastAPI + pytest
